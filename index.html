@@ -261,12 +261,12 @@ body.in #sb.on{opacity:1;pointer-events:auto}
 
 /* download APK button (website only) */
 a.glow{display:inline-block;text-decoration:none}
-#dl,a.dlchip{display:none}
+#dlAnd,#dlWin,a.dlchip{display:none}
 .dlchip{border-radius:999px}
 .dlchip .in{border-radius:999px;padding:9px 17px;font-size:14px;gap:8px}
 .dlchip svg{width:16px;height:16px;flex:none}
-@media (min-width:640px){body.has-apk #dl{display:inline-block}}
-@media (max-width:639px){body.has-apk a.dlchip{display:inline-block}}
+@media (min-width:820px){body.has-dl #dlAnd,body.has-dl #dlWin{display:inline-block}}
+@media (max-width:819px){body.has-dl a.dlchip{display:inline-flex}}
 /* app only: version text, locked version picker, update dialog */
 #appv{display:none;text-align:center;color:var(--muted);font-size:11px;opacity:.7;padding-bottom:8px}
 body.app #appv{display:block}
@@ -350,10 +350,8 @@ button.send:not(:disabled):hover{box-shadow:0 0 22px rgba(255,120,20,.35)}
       </div>
     </div>
     <div class="actions">
-      <a class="glow ghost" id="dl" href="assets/xionai.apk" download="xionai.apk"><span class="in">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-        <span data-i18n="dl_long">Download APK</span>
-      </span></a>
+      <a class="glow ghost dlbtn" id="dlAnd" href="https://github.com/xero-xionai/xionai-app/releases/latest/download/XionAI.apk" target="_blank" rel="noopener"><span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="dl_and">Android</span></span></a>
+      <a class="glow ghost dlbtn" id="dlWin" href="https://github.com/xero-xionai/xionai-app/releases/latest/download/XionAI-Setup.exe" target="_blank" rel="noopener"><span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="dl_win">Windows</span></span></a>
       <button class="glow ghost" id="lang" type="button" aria-label="Change language"><span class="in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
         <span id="langLabel">العربية</span>
@@ -372,7 +370,8 @@ button.send:not(:disabled):hover{box-shadow:0 0 22px rgba(255,120,20,.35)}
       <p data-i18n="sub">An early test of the model on the web. Its answers are still improving.</p>
       <div class="chips">
         <button type="button" class="glow chip" data-k="3"><span class="in" data-i18n="c3">Who are you?</span></button>
-        <a class="glow dlchip" href="assets/xionai.apk" download="xionai.apk"><span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="dl_long">Download APK</span></span></a>
+        <a class="glow dlchip" id="chipAnd" href="https://github.com/xero-xionai/xionai-app/releases/latest/download/XionAI.apk" target="_blank" rel="noopener"><span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="dl_and">Android</span></span></a>
+        <a class="glow dlchip" id="chipWin" href="https://github.com/xero-xionai/xionai-app/releases/latest/download/XionAI-Setup.exe" target="_blank" rel="noopener"><span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="dl_win">Windows</span></span></a>
       </div>
     </div>
   </section>
@@ -424,7 +423,7 @@ var I18N = {
     err_conn: 'Couldn\u2019t reach the model. Please try again in a moment.',
     err_cfg: 'The Worker URL isn\u2019t set in index.html (API_URL).',
     like: 'Good response', dislike: 'Bad response', copy: 'Copy', copied: 'Copied',
-    dl_long: 'Download APK',
+    dl_long: 'Download APK', dl_and: 'Android', dl_win: 'Windows',
     upd_title: 'Update available', upd_body: 'Version {new} is ready. You are on {cur}.',
     upd_must: 'This update is required to keep using XionAI.', upd_btn: 'Update', upd_later: 'Later',
     upd_hint: 'When the download finishes, open the file to install it. Android may ask you to allow installs from this source.'
@@ -443,7 +442,7 @@ var I18N = {
     err_conn: 'حصلت مشكلة في الاتصال بالموديل. جرّب تاني بعد شوية.',
     err_cfg: 'لسه ما حطيتش رابط الـ Worker في ملف index.html (متغير API_URL).',
     like: 'رد كويس', dislike: 'رد وحش', copy: 'نسخ', copied: 'اتنسخ',
-    dl_long: 'تحميل APK',
+    dl_long: 'تحميل APK', dl_and: 'أندرويد', dl_win: 'ويندوز',
     upd_title: 'فيه تحديث جديد', upd_body: 'النسخة {new} جاهزة. إنت على {cur}.',
     upd_must: 'التحديث ده لازم عشان تكمّل استخدام XionAI.', upd_btn: 'حدّث', upd_later: 'بعدين',
     upd_hint: 'لما التحميل يخلص افتح الملف عشان يتثبّت. أندرويد ممكن يطلب منك تسمح بالتثبيت من المصدر ده.'
@@ -757,14 +756,8 @@ if (IS_APP) {
     ver.classList.add('locked');
   }
 }
-// download button: only on the website, and only once xionai.apk is really deployed
-(function () {
-  if (IS_APP || location.protocol === 'file:') return;
-  fetch('assets/xionai.apk', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-    var t = r.headers.get('content-type') || '';
-    if (r.ok && t.indexOf('text/html') === -1) document.body.classList.add('has-apk');
-  }).catch(function () {});
-})();
+// download buttons (Android + Windows): only on the website. The files live in GitHub Releases under fixed names.
+(function () { if (!IS_APP) document.body.classList.add('has-dl'); })();
 function vParts(v) { return String(v || '0').split('.').map(function (n) { return parseInt(n, 10) || 0; }); }
 function vCmp(a, b) {
   var x = vParts(a), y = vParts(b);
